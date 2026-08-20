@@ -1,0 +1,73 @@
+{
+    "salgados": [
+        {
+            "nome": "Coxinha",
+            "preco": 3.50,
+            "desconto": true,
+            "precoDesconto": 3.00,
+            "imagem": "img/coxinha.png"
+        },
+        {
+            "nome": "Bolinha de Queijo",
+            "preco": 2.00,
+            "imagem": "img/Bolinha-de-queijo.jpg"
+        },
+        {
+            "nome": "Kibe",
+            "preco": 3.50,
+            "imagem": "img/kibe.png"
+        },
+        {
+            "nome": "Empada",
+            "preco": 2.50,
+            "imagem": "img/empada.webp"
+        },
+        {
+            "nome": "Enroladinho de Salsicha",
+            "preco": 3.50,
+            "imagem": "img/Enroladinho_de_Salsicha.png"
+        },
+        {
+            "nome": "Esfiha",
+            "preco": 2.50,
+            "imagem": "img/espiha.jfif"
+        },
+        {
+            "nome": "Pastel",
+            "preco": 3.70,
+            "imagem": "img/pastel.jpg"
+        }
+    ],
+    "acompanhamentos": [
+        {
+            "nome": "Coca Lata",
+            "preco": 3.50,
+            "imagem": "img/coca_lata.jpg"
+        },
+        {
+            "nome": "Coca 600ml",
+            "preco": 6.50,
+            "imagem": "img/coca600.jfif"
+        },
+        {
+            "nome": "Fanta Laranja Lata",
+            "preco": 3.50,
+            "imagem": "img/fanta.jfif"
+        },
+        {
+            "nome": "Sprite Lata",
+            "preco": 3.50,
+            "imagem": "img/sprite.jfif"
+        },
+        {
+            "nome": "kapo 200ml",
+            "preco": 2.50,
+            "imagem": "img/suco_kapo.jfif"
+        },
+        {
+            "nome": "Suco Tial 1L",
+            "preco": 19.50,
+            "imagem": "img/suco_tial.jfif"
+        }
+    ]
+}

@@ -1,0 +1,21 @@
+{
+  "name": "salgadospmg-backend",
+  "version": "1.0.0",
+  "description": "API REST para Salgados PMG com registro de usuários no PostgreSQL",
+  "main": "server/server.js",
+  "scripts": {
+    "start": "node server/server.js",
+    "dev": "node --watch server/server.js",
+    "test-db": "node server/db.js"
+  },
+  "keywords": ["express", "postgresql", "api", "auth"],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "pg": "^8.11.5"
+  }
+}

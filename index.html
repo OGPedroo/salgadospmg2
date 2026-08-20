@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Salgados PMG - Cardápio</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>Salgados PMG</h1>
+            <p>Confira nossos deliciosos salgados frescos e quentinhos!</p>
+            <div style="margin-top: 10px;">
+                <button type="button" id="btn-abrir-cadastro" class="btn-header-cadastro"
+                    onclick="abrirModalCadastro()">
+                    👤 Cadastrar
+                </button>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="coluna-produtos">
+                <section>
+                    <h2 class="section-title">Cardápio de Salgados</h2>
+                    <div id="salgados" class="grid-salgados"></div>
+                </section>
+
+                <section>
+                    <h2 class="section-title">Acompanhamentos</h2>
+                    <div id="acompanhamentos" class="grid-salgados"></div>
+                </section>
+
+                <section class="secao-historico">
+                    <div class="historico-header">
+                        <h2 class="section-title">Histórico de Pedidos</h2>
+                        <button id="btn-limpar-historico" class="btn-limpar-historico"
+                            onclick="limparHistorico()">Limpar Histórico</button>
+                    </div>
+                    <div id="historico-pedidos" class="lista-historico">
+                        <p class="historico-vazio">Nenhum pedido realizado ainda.</p>
+                    </div>
+                </section>
+            </div>
+
+            <aside class="painel-pedidos">
+                <h2>Seu Pedido</h2>
+                <div id="Lista de Pedidos" class="lista-itens-pedido">
+                    <p class="pedido-vazio">Nenhum item selecionado</p>
+                </div>
+                <div class="cupom-container">
+                    <input type="text" id="input-cupom" placeholder="Cupom (ex: SENAI)" />
+                    <button id="btn-cupom" onclick="aplicarCupom()">Aplicar</button>
+                </div>
+                <div id="mensagem-cupom" class="mensagem-cupom"></div>
+
+                <div class="total-container">
+                    <span>Total:</span>
+                    <span id="valor-total" class="valor-total">R$ 0,00</span>
+                </div>
+                <button id="btn-finalizar" class="btn-finalizar" onclick="abrirResumo()" disabled>Ver Resumo e
+                    Finalizar</button>
+                <button id="btn-esvaziar" class="btn-esvaziar" onclick="esvaziarpedido()" disabled>Esvaziar
+                    Sacola</button>
+            </aside>
+        </main>
+    </div>
+
+    <!-- modal de resumo do pedido -->
+    <div id="modal-resumo" class="modal" style="display: none;">
+        <div class="modal-conteudo">
+            <h2>Resumo do Pedido</h2>
+            <div id="conteudo-resumo"></div>
+            <div class="modal-total">
+                <span>Total:</span>
+                <span id="resumo-total">R$ 0,00</span>
+            </div>
+            <div class="modal-botoes">
+                <button class="btn-cancelar" onclick="fecharResumo()">Voltar</button>
+                <button class="btn-confirmar" onclick="confirmarPedido()">Confirmar Pedido</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- modal de cadastro de usuário -->
+    <div id="modal-cadastro" class="modal" style="display: none;">
+        <div class="modal-conteudo modal-cadastro-conteudo">
+            <h2>Cadastro de Usuário</h2>
+            <p class="modal-subtitulo">Preencha os dados para se registrar no sistema:</p>
+
+            <form id="form-cadastro-modal" onsubmit="cadastrarUsuarioModal(event)">
+                <div class="modal-form-group">
+                    <label for="modal-cad-nome">Nome Completo</label>
+                    <input type="text" id="modal-cad-nome" placeholder="Ex: Pedro Henrique" required minlength="2">
+                </div>
+
+                <div class="modal-form-group">
+                    <label for="modal-cad-email">E-mail</label>
+                    <input type="email" id="modal-cad-email" placeholder="exemplo@email.com" required>
+                </div>
+
+                <div class="modal-form-group">
+                    <label for="modal-cad-senha">Senha</label>
+                    <input type="password" id="modal-cad-senha" placeholder="••••••••" required minlength="4">
+                </div>
+
+                <div id="modal-cad-feedback" class="modal-feedback" style="display: none;"></div>
+
+                <div class="modal-botoes" style="margin-top: 20px;">
+                    <button type="button" class="btn-cancelar" onclick="fecharModalCadastro()">Cancelar</button>
+                    <button type="submit" id="btn-salvar-modal-cad" class="btn-confirmar">Salvar Cadastro</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

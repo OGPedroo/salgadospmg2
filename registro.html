@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Salgados PMG - Cadastro de Usuários</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #f59e0b;
+            --primary-dark: #d97706;
+            --primary-hover: #b45309;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --success: #10b981;
+            --error: #ef4444;
+            --radius: 12px;
+            --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background: #f1f5f9;
+            color: var(--text-main);
+            min-height: 100vh;
+            padding: 2rem 1rem;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 50%, #d97706 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: var(--radius);
+            margin-bottom: 2rem;
+            text-align: center;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            margin-bottom: 0.5rem;
+        }
+
+        .header p {
+            font-size: 1.05rem;
+            opacity: 0.95;
+        }
+
+        .db-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(8px);
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            margin-top: 1rem;
+            font-weight: 500;
+        }
+
+        .status-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #22c55e;
+            box-shadow: 0 0 8px #22c55e;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 0.5;
+                transform: scale(1.1);
+            }
+
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .grid-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .grid-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .card {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+        }
+
+        .card-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 1.25rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            color: var(--text-main);
+        }
+
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+
+        label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-main);
+            margin-bottom: 0.5rem;
+        }
+
+        input {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 1.5px solid var(--border);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.2s ease;
+            outline: none;
+            background: #f8fafc;
+        }
+
+        input:focus {
+            border-color: var(--primary);
+            background: #fff;
+            box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.15);
+        }
+
+        .btn-primary {
+            width: 100%;
+            padding: 0.9rem;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 0.5rem;
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-hover) 100%);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(217, 119, 6, 0.25);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-secondary {
+            padding: 6px 12px;
+            background: #f1f5f9;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-secondary:hover {
+            background: #e2e8f0;
+        }
+
+        .feedback-box {
+            margin-top: 1.25rem;
+            padding: 1rem;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            display: none;
+        }
+
+        .feedback-box.success {
+            display: block;
+            background: #ecfdf5;
+            color: #065f46;
+            border: 1px solid #a7f3d0;
+        }
+
+        .feedback-box.error {
+            display: block;
+            background: #fef2f2;
+            color: #991b1b;
+            border: 1px solid #fecaca;
+        }
+
+        .user-list {
+            list-style: none;
+            max-height: 380px;
+            overflow-y: auto;
+            margin-top: 1rem;
+        }
+
+        .user-item {
+            padding: 0.9rem 1rem;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            transition: background 0.15s;
+        }
+
+        .user-item:last-child {
+            border-bottom: none;
+        }
+
+        .user-item:hover {
+            background: #f8fafc;
+        }
+
+        .user-name {
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .user-email {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 2.5rem 1rem;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .nav-links {
+            margin-top: 2rem;
+            text-align: center;
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+        }
+
+        .nav-links a {
+            color: var(--primary-dark);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>Salgados PMG</h1>
+        </header>
+
+        <div class="grid-layout">
+            <div class="card">
+                <h2 class="card-title">Criar Nova Conta</h2>
+                <form id="formRegistro" onsubmit="cadastrarUsuario(event)">
+                    <div class="form-group">
+                        <label for="nome">Nome Completo</label>
+                        <input type="text" id="nome" name="nome" placeholder="Ex: Pedro Henrique" required
+                            minlength="2">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">E-mail</label>
+                        <input type="email" id="email" name="email" placeholder="exemplo@email.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="senha">Senha</label>
+                        <input type="password" id="senha" name="senha" placeholder="••••••••" required minlength="4">
+                    </div>
+
+                    <button type="submit" id="btnSalvar" class="btn-primary">
+                        <span>Registrar no Banco</span>
+                    </button>
+                </form>
+
+                <div id="feedback" class="feedback-box"></div>
+            </div>
+
+            <!-- Lista de Usuários Cadastrados -->
+            <div class="card">
+                <div class="card-title">
+                    <span>Usuários no Banco</span>
+                    <button class="btn-secondary" onclick="carregarUsuarios()">Atualizar</button>
+                </div>
+                <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.5rem;">
+                    Tabela <code>usuarios</code> (nome, email)
+                </p>
+                <ul id="listaUsuarios" class="user-list">
+                    <li class="empty-state">Carregando usuários...</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="nav-links">
+            <a href="index.html">← Voltar para o Cardápio</a>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = window.location.origin.includes('http') ? window.location.origin : 'http://localhost:3000';
+
+        // Listar usuários cadastrados
+        async function carregarUsuarios() {
+            const lista = document.getElementById('listaUsuarios');
+            try {
+                const res = await fetch(`${API_URL}/api/usuarios`);
+                const data = await res.json();
+
+                if (data.sucesso && Array.isArray(data.usuarios)) {
+                    if (data.usuarios.length === 0) {
+                        lista.innerHTML = '<li class="empty-state">Nenhum usuário cadastrado no banco ainda.</li>';
+                        return;
+                    }
+
+                    lista.innerHTML = data.usuarios.map(u => `
+                        <li class="user-item">
+                            <span class="user-name">${escapeHtml(u.nome)}</span>
+                            <span class="user-email">${escapeHtml(u.email)}</span>
+                        </li>
+                    `).join('');
+                } else {
+                    lista.innerHTML = '<li class="empty-state">Erro ao carregar lista de usuários.</li>';
+                }
+            } catch (err) {
+                lista.innerHTML = '<li class="empty-state">Não foi possível conectar à API.</li>';
+            }
+        }
+
+        // Cadastrar novo usuário
+        async function cadastrarUsuario(e) {
+            e.preventDefault();
+            const btn = document.getElementById('btnSalvar');
+            const feedback = document.getElementById('feedback');
+            const nome = document.getElementById('nome').value;
+            const email = document.getElementById('email').value;
+            const senha = document.getElementById('senha').value;
+
+            btn.disabled = true;
+            btn.innerHTML = '<span>Salvando...</span>';
+            feedback.className = 'feedback-box';
+            feedback.style.display = 'none';
+
+            try {
+                const res = await fetch(`${API_URL}/api/usuarios`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ nome, email, senha })
+                });
+
+                const data = await res.json();
+
+                if (res.status === 201 && data.sucesso) {
+                    feedback.className = 'feedback-box success';
+                    feedback.textContent = ` ${data.mensagem} (${data.usuario.nome})`;
+                    document.getElementById('formRegistro').reset();
+                    carregarUsuarios();
+                } else {
+                    feedback.className = 'feedback-box error';
+                    feedback.textContent = ` ${data.mensagem || 'Erro ao registrar usuário.'}`;
+                }
+            } catch (err) {
+                feedback.className = 'feedback-box error';
+                feedback.textContent = ' Não foi possível conectar ao servidor. Verifique se o backend está rodando.';
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<span>Registrar no Banco</span>';
+            }
+        }
+
+        function escapeHtml(text) {
+            if (!text) return '';
+            return text.replace(/[&<>"']/g, function (m) {
+                return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' }[m];
+            });
+        }
+
+        carregarUsuarios();
+    </script>
+</body>
+
+</html>
